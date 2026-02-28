@@ -1,0 +1,56 @@
+{
+  "name": "@hypernym/oxlint-config",
+  "version": "0.1.0",
+  "author": "Hypernym Studio",
+  "description": "Hypernym's internal config for OXLint.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hypernym-studio/oxlint-config.git"
+  },
+  "homepage": "https://github.com/hypernym-studio/oxlint-config",
+  "funding": "https://github.com/sponsors/ivodolenc",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "hyper",
+    "hypernym",
+    "oxlint",
+    "oxlint-config",
+    "configuration",
+    "shareable",
+    "presets",
+    "config",
+    "esm"
+  ],
+  "scripts": {
+    "build": "hyperbundler",
+    "lint": "oxlint",
+    "format": "oxfmt",
+    "prepublishOnly": "pnpm build"
+  },
+  "peerDependencies": {
+    "oxlint": ">=1.50.0",
+    "typescript": ">=5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "typescript": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@hypernym/bundler": "^0.32.0",
+    "@hypernym/tsconfig": "^2.7.0",
+    "oxfmt": "^0.35.0",
+    "oxlint": "^1.50.0",
+    "typescript": "^5.9.3"
+  }
+}
