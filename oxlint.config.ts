@@ -1,3 +1,1 @@
-import { defineConfig, defaultConfig } from './src/index.ts'
-
-export default defineConfig(defaultConfig)
+export { default } from './src/index.ts'
