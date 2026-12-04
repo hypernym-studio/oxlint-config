@@ -1,14 +1,14 @@
 <h1 align="center">@hypernym/oxlint-config</h1>
 
-<p align="center">Hypernym's internal config for OXLint.</p>
+<p align="center">Hypernym's internal config for Oxlint.</p>
 
 <p align="center">
   <a href="https://github.com/hypernym-studio/oxlint-config">Repository</a>
-  <span>✦</span>
+  <span>|</span>
   <a href="https://www.npmjs.com/package/@hypernym/oxlint-config">Package</a>
-  <span>✦</span>
+  <span>|</span>
   <a href="https://github.com/hypernym-studio/oxlint-config/releases">Releases</a>
-  <span>✦</span>
+  <span>|</span>
   <a href="https://github.com/hypernym-studio/oxlint-config/discussions">Discussions</a>
 </p>
 
@@ -22,19 +22,15 @@
 
 Add `lint` commands for manual linting (optional):
 
-```json
+```ts
+// package.json
+
 {
   "scripts": {
     "lint": "oxlint",
     "lint:fix": "oxlint --fix"
   }
 }
-```
-
-Run command:
-
-```sh
-pnpm lint
 ```
 
 ## Default Config
@@ -44,9 +40,7 @@ Includes `recommended` rules for `JavaScript` and `TypeScript` out of the box.
 ```ts
 // oxlint.config.ts
 
-import { defineConfig, defaultConfig } from '@hypernym/oxlint-config'
-
-export default defineConfig(defaultConfig)
+export { default } from '@hypernym/oxlint-config'
 ```
 
 ## Custom Setup
@@ -59,9 +53,10 @@ import {
   defaultConfig,
   overrides,
   ignorePatterns,
+  type OxlintConfig,
 } from '@hypernym/oxlint-config'
 
-export default defineConfig({
+const config: OxlintConfig = defineConfig({
   ...defaultConfig,
   categories: {
     correctness: 'warn',
@@ -81,10 +76,14 @@ export default defineConfig({
   ],
   // ...
 })
+
+export { config as default }
 ```
 
 ## License
 
-Developed in 🇭🇷 Croatia, © Hypernym Studio.
+Developed in 🇭🇷 Croatia.
 
-Released under the [MIT](LICENSE.txt) license.
+Copyright © Ivo Dolenc.
+
+Licensed under the [MIT](LICENSE.txt) License.
