@@ -1,8 +1,8 @@
-import { defineConfig } from '@hypernym/bundler'
-import { devDependencies } from './package.json'
+import { defineConfig, type BundlerConfig } from '@hypernym/bundler'
+import pkg from './package.json' with { type: 'json' }
 
-export default defineConfig({
-  externals: [...Object.keys(devDependencies)],
+const config: BundlerConfig = defineConfig({
+  externals: [...Object.keys(pkg.devDependencies)],
   entries: [
     { input: './src/index.js' },
     {
@@ -11,3 +11,5 @@ export default defineConfig({
     },
   ],
 })
+
+export { config as default }
