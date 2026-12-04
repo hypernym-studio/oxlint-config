@@ -1,3 +1,4 @@
+import { defineConfig } from 'oxlint'
 import type {
   RuleCategories,
   OxlintEnv,
@@ -6,7 +7,7 @@ import type {
 } from 'oxlint'
 
 export const jsOverride: OxlintOverride = {
-  files: ['**/*.{js,mjs,cjs}'],
+  files: ['**/*.{js,mjs}'],
   rules: {
     'constructor-super': 'error',
     'for-direction': 'error',
@@ -68,7 +69,7 @@ export const jsOverride: OxlintOverride = {
 }
 
 export const tsOverride: OxlintOverride = {
-  files: ['**/*.{ts,mts,cts}'],
+  files: ['**/*.{ts,mts}'],
   rules: {
     ...jsOverride.rules,
     '@typescript-eslint/ban-ts-comment': 'error',
@@ -149,12 +150,12 @@ export const ignorePatterns: string[] = [
   '**/*.d.ts',
 ]
 
-export const defaultConfig: OxlintConfig = {
+const defaultConfig: OxlintConfig = defineConfig({
   plugins: [],
   categories,
   env,
   ignorePatterns,
   overrides,
-}
+})
 
-export { defineConfig } from 'oxlint'
+export { defineConfig, defaultConfig, defaultConfig as default }
