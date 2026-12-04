@@ -1,8 +1,8 @@
 {
   "name": "@hypernym/oxlint-config",
   "version": "0.1.0",
-  "author": "Hypernym Studio",
-  "description": "Hypernym's internal config for OXLint.",
+  "author": "Ivo Dolenc",
+  "description": "Hypernym's internal config for Oxlint.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -35,11 +35,12 @@
     "build": "hyperbundler",
     "lint": "oxlint",
     "format": "oxfmt",
+    "generate:changelog": "hyperchangelog",
     "prepublishOnly": "pnpm build"
   },
   "peerDependencies": {
     "oxlint": ">=1.50.0",
-    "typescript": ">=5.0.0"
+    "typescript": ">=6.0.0"
   },
   "peerDependenciesMeta": {
     "typescript": {
@@ -47,10 +48,12 @@
     }
   },
   "devDependencies": {
-    "@hypernym/bundler": "^0.32.0",
-    "@hypernym/tsconfig": "^2.7.0",
-    "oxfmt": "^0.35.0",
-    "oxlint": "^1.50.0",
-    "typescript": "^5.9.3"
+    "@hypernym/bundler": "^0.40.0",
+    "@hypernym/changelog": "^0.10.1",
+    "@hypernym/oxfmt-config": "^0.1.1",
+    "@hypernym/tsconfig": "^3.1.0",
+    "oxfmt": "^0.81.0",
+    "oxlint": "^1.96.0",
+    "typescript": "^7.0.2"
   }
 }
