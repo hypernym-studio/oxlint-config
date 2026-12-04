@@ -1,6 +1,6 @@
 {
   "name": "@hypernym/oxlint-config",
-  "version": "0.1.0",
+  "version": "0.10.0",
   "author": "Ivo Dolenc",
   "description": "Hypernym's internal config for Oxlint.",
   "license": "MIT",
